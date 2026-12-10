@@ -202,6 +202,32 @@
     }
   });
 
+  $("forgot-password-button").addEventListener("click", async () => {
+    if (busy) return;
+    const email = $("email").value.trim();
+    if (!email) {
+      setMessage("login-error", "Enter your account email first, then choose Forgot password.", "error");
+      $("email").focus();
+      return;
+    }
+
+    busy = true;
+    const button = $("forgot-password-button");
+    setBusy(button, true, "Sending recovery email…");
+    setMessage("login-error", "");
+    try {
+      const redirectTo = new URL("./reset-password.html", window.location.href).toString();
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      setMessage("login-error", "If this account exists, Supabase will send a password-recovery email. Check your inbox and spam folder.", "success");
+    } catch (error) {
+      setMessage("login-error", error.message || "Could not send the recovery email. Check your connection and try again.", "error");
+    } finally {
+      busy = false;
+      setBusy(button, false, "Forgot password?");
+    }
+  });
+
   $("invite-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = $("invite-button");
