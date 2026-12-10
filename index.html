@@ -3,290 +3,1411 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#180f25">
-<title>A Little Question for Sipha ❤️</title>
+<meta name="theme-color" content="#160d19">
+<title>Sipha ❤️ JABESS</title>
 
 <style>
+:root{
+  --bg:#160d19;
+  --panel:#241626;
+  --panel2:#302033;
+  --gold:#e8c58c;
+  --pink:#e99ab8;
+  --white:#fff5f7;
+  --muted:#c5b2c2;
+  --green:#168b53;
+  --border:#ffffff18;
+}
+
 *{box-sizing:border-box}
 
 body{
- margin:0;min-height:100vh;display:grid;place-items:center;
- padding:22px;font-family:system-ui,sans-serif;color:#fff1f5;
- background:radial-gradient(circle at 15% 20%,#60304f,transparent 36%),
- radial-gradient(circle at 85% 80%,#35245f,transparent 38%),#130f20;
- overflow-x:hidden
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  font-family:system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,#583044 0,transparent 35%),
+    radial-gradient(circle at 90% 90%,#382047 0,transparent 35%),
+    var(--bg);
 }
 
-.heart{
- position:fixed;bottom:-30px;opacity:.15;
- pointer-events:none;animation:float 12s linear infinite
-}
-.heart:nth-child(2){left:12%;animation-delay:2s;font-size:22px}
-.heart:nth-child(3){left:80%;animation-delay:5s;font-size:28px}
-.heart:nth-child(4){left:55%;animation-delay:8s;font-size:18px}
+button,input,textarea,select{font:inherit}
 
-@keyframes float{
- from{transform:translateY(0) rotate(0)}
- to{transform:translateY(-115vh) rotate(35deg)}
-}
-
-.card{
- width:min(100%,520px);padding:clamp(25px,6vw,42px);
- text-align:center;border:1px solid #ffffff24;
- border-radius:28px;background:#ffffff0c;
- backdrop-filter:blur(12px);
- box-shadow:0 22px 80px #0005;
- animation:appear .8s ease both
+button{
+  cursor:pointer;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:13px 16px;
+  background:#ffffff0c;
+  transition:.2s;
 }
 
-@keyframes appear{
- from{opacity:0;transform:translateY(18px)}
- to{opacity:1;transform:translateY(0)}
+button:hover{transform:translateY(-2px);background:#ffffff19}
+
+.container{
+  width:min(100% - 28px,650px);
+  margin:auto;
+  padding:20px 0 60px;
 }
 
-.symbol{font-size:48px;margin-bottom:8px;animation:pulse 2s infinite}
-@keyframes pulse{50%{transform:scale(1.1)}}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.brand{
+  font-family:Georgia,serif;
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:17px;
+}
+
+.privacy-btn{
+  font-size:12px;
+  color:var(--muted);
+  padding:9px 12px;
+}
+
+.hero{
+  text-align:center;
+  padding:42px 20px;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:linear-gradient(145deg,#ffffff10,#ffffff03);
+  box-shadow:0 20px 65px #0005;
+}
+
+.hero-icon{
+  font-size:53px;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.12)}
+}
 
 .eyebrow{
- color:#f4a8c2;letter-spacing:3px;
- text-transform:uppercase;font-size:11px;font-weight:700
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:10px;
+  font-weight:700;
+  margin-top:14px;
+}
+
+h1,h2,h3{
+  font-family:Georgia,serif;
+  font-weight:400;
 }
 
 h1{
- font-family:Georgia,serif;font-weight:500;
- font-size:clamp(29px,7vw,42px);
- line-height:1.15;margin:12px 0 18px
+  font-size:clamp(34px,8vw,48px);
+  margin:15px 0;
 }
 
-p{line-height:1.75;color:#f4e7ee;font-size:15px}
+h2{
+  font-size:25px;
+  color:var(--gold);
+  margin:0 0 12px;
+}
+
+h3{font-size:20px}
+
+p{
+  color:#e5d6e1;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.hero .intro{
+  max-width:440px;
+  margin:15px auto;
+}
+
+.gold-line{
+  width:65px;
+  height:1px;
+  background:var(--gold);
+  margin:22px auto;
+}
+
+.section{
+  margin-top:22px;
+  padding:23px;
+  background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+  border:1px solid var(--border);
+  border-radius:21px;
+  box-shadow:0 12px 35px #0002;
+}
+
+.section-number{
+  color:var(--pink);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:10px;
+  font-weight:700;
+}
+
+.muted{color:var(--muted);font-size:12px}
 
 .question{
- font-family:Georgia,serif;font-size:22px;
- color:#ffd5e3;margin:25px 0 18px
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
 }
 
-.choices{display:grid;gap:10px;margin-top:18px}
+.question:last-child{border:0}
 
-button{
- border:1px solid #ffffff30;border-radius:14px;
- padding:14px 16px;color:#fff;background:#ffffff0d;
- font:inherit;cursor:pointer;transition:.2s
+.question label{
+  display:block;
+  margin-bottom:12px;
+  color:var(--white);
+  font-size:14px;
 }
 
-button:hover,button:focus-visible{
- transform:translateY(-2px);background:#ffffff1b;
- outline:2px solid #f4a8c2
+select,textarea,input[type=text]{
+  width:100%;
+  background:#120c16;
+  color:white;
+  border:1px solid #ffffff30;
+  border-radius:12px;
+  padding:14px;
+  outline:none;
 }
 
-.primary{background:#c04f7b;border-color:#c04f7b;font-weight:650}
-.primary:hover{background:#d15c89}
-
-.reply{
- display:none;margin-top:20px;padding:17px;
- border-radius:16px;background:#0002;
- border:1px solid #ffffff20
+select:focus,textarea:focus,input:focus{
+  border-color:var(--gold);
 }
 
-.reply.show{display:block;animation:appear .35s ease both}
+select option{background:#241626}
 
 textarea{
- width:100%;min-height:125px;resize:vertical;
- padding:14px;border-radius:13px;
- border:1px solid #ffffff35;
- background:#ffffff10;color:white;
- font:inherit;line-height:1.6;
- outline:none;margin:12px 0
+  resize:vertical;
+  min-height:125px;
+  line-height:1.7;
 }
 
-textarea:focus{border-color:#f4a8c2}
-textarea::placeholder{color:#cbb9c8}
+.emotions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.emotion{
+  padding:13px 5px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  text-align:center;
+  font-size:12px;
+  background:#ffffff08;
+  cursor:pointer;
+}
+
+.emotion span{
+  display:block;
+  font-size:25px;
+  margin-bottom:7px;
+}
+
+.emotion.active{
+  background:#d68aaa22;
+  border-color:var(--pink);
+  color:#ffd6e6;
+}
+
+.primary{
+  width:100%;
+  background:linear-gradient(110deg,#b96b83,#dca0ae);
+  color:#220f1c;
+  border:0;
+  font-weight:750;
+  margin-top:12px;
+}
+
+.gold{
+  background:linear-gradient(110deg,#b58b55,#efd7a9);
+  color:#261a15;
+  border:0;
+  font-weight:700;
+}
+
+.green{
+  background:var(--green);
+  border:0;
+  font-weight:700;
+  width:100%;
+}
+
+.actions{
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+}
+
+.letter{
+  display:none;
+  padding:24px 19px;
+  margin-top:16px;
+  border:1px solid #e8c58c55;
+  background:#f0d6ad0c;
+  border-radius:15px;
+  text-align:center;
+  animation:appear .5s ease;
+}
+
+.letter.show{display:block}
+
+.letter-content{
+  font-family:Georgia,serif;
+  font-size:17px;
+  line-height:2;
+  color:#f9dfc1;
+  white-space:pre-line;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.memory{
+  min-height:135px;
+  border-radius:15px;
+  overflow:hidden;
+  background:linear-gradient(140deg,#75445d,#30213c);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  border:1px solid var(--border);
+}
+
+.memory img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+
+.memory-placeholder{
+  text-align:center;
+  padding:15px;
+}
+
+.memory-placeholder span{font-size:34px}
+
+.memory-placeholder small{
+  display:block;
+  margin-top:8px;
+  color:#f8dce7;
+}
+
+.gallery-input{
+  margin-top:15px;
+  width:100%;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.voice-box{
+  border:1px dashed #e8c58c66;
+  padding:19px;
+  border-radius:15px;
+  text-align:center;
+}
+
+.voice-icon{font-size:35px}
+
+.recording{
+  color:#ff8585;
+  display:none;
+  margin-top:12px;
+  animation:pulse 1s infinite;
+}
+
+audio{width:100%;margin-top:15px}
 
 .counter{
- text-align:right;font-size:11px;color:#cbb9c8;
- margin-top:-8px;margin-bottom:12px
+  text-align:right;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:6px;
 }
 
-.whatsapp{
- background:#168c50;border-color:#168c50;
- font-weight:700;width:100%;margin-top:8px
+.preview{
+  background:#100b13;
+  padding:17px;
+  border-radius:14px;
+  border:1px solid #e8c58c44;
+  white-space:pre-wrap;
+  line-height:1.8;
+  font-size:13px;
+  color:#f7e5ed;
+  overflow-wrap:anywhere;
 }
 
-.whatsapp:hover{background:#20a461}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#000b;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
 
-.custom{margin-top:22px;text-align:left}
-.custom label{font-size:13px;color:#f4a8c2;font-weight:600}
+.modal.show{display:flex}
 
-.small{font-size:12px;color:#cbb9c8;margin-top:22px}
-.footer{font-family:Georgia,serif;color:#f4a8c2;font-style:italic;margin-top:18px}
+.modal-content{
+  width:min(100%,440px);
+  background:#241626;
+  padding:25px;
+  border-radius:20px;
+  border:1px solid #e8c58c55;
+  max-height:85vh;
+  overflow:auto;
+}
 
+.thankyou{
+  display:none;
+  text-align:center;
+  padding:35px 20px;
+  margin-top:22px;
+  border:1px solid #e8c58c55;
+  border-radius:22px;
+  background:linear-gradient(145deg,#533047,#25172b);
+}
+
+.thankyou.show{display:block;animation:appear .6s ease}
+
+.thankyou .big{font-size:65px}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:30px;
+  line-height:2;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:380px){
+  .section{padding:17px}
+  .emotions{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 
 <body>
 
-<div class="heart" style="left:30%;font-size:25px">♥</div>
-<div class="heart">♥</div>
-<div class="heart">♥</div>
-<div class="heart">♥</div>
+<div class="container">
 
-<main class="card">
+<header>
+  <div class="brand">JABESS <span style="color:white">♡</span></div>
+  <button class="privacy-btn" onclick="openPrivacy()">
+    🔒 Privacy
+  </button>
+</header>
 
-<div class="symbol">💌</div>
-<div class="eyebrow">A message for Sipha</div>
+<!-- WELCOME -->
 
-<h1>Can I ask you something?</h1>
+<section class="hero">
+  <div class="hero-icon">💌</div>
+  <div class="eyebrow">A little conversation</div>
+  <h1>Dear Sipha</h1>
+  <div class="gold-line"></div>
 
-<p>Hey Sipha ❤️</p>
+  <p class="intro">
+    Sometimes, silence leaves questions that words could answer.
+    I made this little space because I want to understand you,
+    not to pressure you.
+  </p>
 
-<p>
-I've noticed that we haven't been talking like we used to,
-and honestly, I've been wondering if something has changed.
-I don't want to assume anything or make you feel pressured.
-I just want to understand.
-</p>
+  <p>
+    Your feelings matter. You can be completely honest with me. ❤️
+  </p>
 
-<div class="question">
-“Is there a reason you don't talk to me much anymore?”
-</div>
+  <button class="gold" onclick="scrollToSection('questions')">
+    Begin our conversation ↓
+  </button>
+</section>
 
-<p>
-If something is wrong, or if you need space,
-you can tell me honestly. I'll respect how you feel.
-</p>
 
-<div class="choices">
+<!-- EMOTION SELECTOR -->
 
-<button class="primary" onclick="showReply('busy')">
-I've been busy lately
-</button>
+<section class="section">
+  <div class="section-number">01 — YOUR FEELINGS</div>
+  <h2>How are you feeling?</h2>
+  <p>Choose the emotion that best describes how you feel right now.</p>
 
-<button onclick="showReply('change')">
-Something has changed
-</button>
+  <div class="emotions" id="emotions">
 
-<button onclick="showReply('space')">
-I need some space
-</button>
+    <div class="emotion" data-value="Happy" onclick="chooseEmotion(this)">
+      <span>😊</span>Happy
+    </div>
 
-<button onclick="showReply('talk')">
-I'd rather explain in my own words
-</button>
+    <div class="emotion" data-value="Sad" onclick="chooseEmotion(this)">
+      <span>😔</span>Sad
+    </div>
 
-</div>
+    <div class="emotion" data-value="Confused" onclick="chooseEmotion(this)">
+      <span>😕</span>Confused
+    </div>
 
-<section class="reply" id="reply" aria-live="polite">
+    <div class="emotion" data-value="Hurt" onclick="chooseEmotion(this)">
+      <span>💔</span>Hurt
+    </div>
 
-<p id="replyText"></p>
+    <div class="emotion" data-value="Uncomfortable" onclick="chooseEmotion(this)">
+      <span>🤍</span>Uncomfortable
+    </div>
 
-<div class="custom">
+    <div class="emotion" data-value="Okay" onclick="chooseEmotion(this)">
+      <span>🌸</span>Okay
+    </div>
 
-<label for="personalMessage">
-💌 Write your own message (optional)
-</label>
+  </div>
+</section>
 
-<textarea
- id="personalMessage"
- maxlength="2000"
- placeholder="Tell me what's on your mind... Write anything you'd like to say ❤️"
- oninput="updateCounter()"
-></textarea>
 
-<div class="counter" id="counter">0 / 2000</div>
+<!-- MULTIPLE QUESTIONS -->
 
-</div>
+<section class="section" id="questions">
 
-<button class="whatsapp" onclick="sendWhatsApp()">
-💚 Send my response via WhatsApp
-</button>
+  <div class="section-number">02 — LET'S TALK</div>
+  <h2>A few honest questions</h2>
+  <p>There are no right or wrong answers. Choose what feels true.</p>
 
-<button onclick="closeReply()" style="width:100%;margin-top:8px">
-Close
-</button>
+  <div class="question">
+    <label>1. Why haven't we been talking as much lately?</label>
+    <select id="q1">
+      <option value="">Choose your answer</option>
+      <option>I've been busy lately</option>
+      <option>I've had personal problems</option>
+      <option>Something has changed between us</option>
+      <option>I need some space</option>
+      <option>I'm not sure how I feel</option>
+      <option>I'd rather explain myself below</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label>2. How do you feel about our communication?</label>
+    <select id="q2">
+      <option value="">Choose your answer</option>
+      <option>I enjoy talking with you</option>
+      <option>We need to communicate better</option>
+      <option>I sometimes feel misunderstood</option>
+      <option>I prefer less communication</option>
+      <option>I'm unsure</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label>3. Is there something you wish I understood?</label>
+    <select id="q3">
+      <option value="">Choose your answer</option>
+      <option>Yes, I have something to explain</option>
+      <option>I want you to understand my feelings</option>
+      <option>I need more understanding</option>
+      <option>No, everything is okay</option>
+      <option>I'd rather explain in my own words</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label>4. What would you like us to do next?</label>
+    <select id="q4">
+      <option value="">Choose your answer</option>
+      <option>Talk more often</option>
+      <option>Have an honest conversation</option>
+      <option>Take things slowly</option>
+      <option>Give each other space</option>
+      <option>I'm not sure yet</option>
+    </select>
+  </div>
 
 </section>
 
-<div class="footer">
-No pressure, just honesty. ❤️
+
+<!-- PERSONAL MESSAGE -->
+
+<section class="section">
+  <div class="section-number">03 — YOUR WORDS</div>
+  <h2>Write from your heart</h2>
+
+  <p>
+    You don't have to choose from the options.
+    Write anything you want me to know.
+  </p>
+
+  <textarea
+    id="personalMessage"
+    maxlength="3000"
+    placeholder="Dear JABESS... I want you to understand that..."
+    oninput="updateCounter();saveDraft()"
+  ></textarea>
+
+  <div class="counter" id="counter">0 / 3000</div>
+</section>
+
+
+<!-- VOICE MESSAGE -->
+
+<section class="section">
+  <div class="section-number">04 — YOUR VOICE</div>
+  <h2>Would you rather speak?</h2>
+
+  <p>
+    Record a voice message if expressing yourself through words is difficult.
+  </p>
+
+  <div class="voice-box">
+
+    <div class="voice-icon">🎙️</div>
+
+    <p id="voiceStatus">Your voice, your feelings, your choice.</p>
+
+    <button class="primary" id="recordBtn" onclick="startRecording()">
+      ● Start recording
+    </button>
+
+    <button class="hidden" id="stopBtn" onclick="stopRecording()">
+      ■ Stop recording
+    </button>
+
+    <div class="recording" id="recordingIndicator">
+      ● Recording in progress...
+    </div>
+
+    <audio id="audioPlayer" controls class="hidden"></audio>
+
+    <div class="actions">
+      <button class="hidden" id="shareVoiceBtn" onclick="shareVoice()">
+        Share voice recording
+      </button>
+
+      <button class="hidden" id="downloadVoiceBtn" onclick="downloadVoice()">
+        Download voice recording
+      </button>
+    </div>
+
+    <p class="muted">
+      Voice recordings stay on this device unless you choose to share or download them.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- DIGITAL LOVE LETTER -->
+
+<section class="section">
+  <div class="section-number">05 — SOMETHING SPECIAL</div>
+  <h2>A little letter for you ❤️</h2>
+
+  <p>
+    Before you answer, there is something I wanted you to read.
+  </p>
+
+  <button class="gold" style="width:100%" onclick="openLetter()">
+    💌 Open your letter
+  </button>
+
+  <div class="letter" id="letter">
+    <div style="font-size:35px">🌹</div>
+
+    <h3 style="color:var(--gold)">For Sipha</h3>
+
+    <div class="letter-content">
+Dear Sipha,
+
+I don't expect perfection from you.
+I don't expect you to always be available.
+
+I only believe that honesty and understanding
+make communication meaningful.
+
+Whatever you feel, I would rather hear
+your truth than create stories in my mind.
+
+Your happiness matters, and your feelings
+deserve to be respected.
+
+Thank you for being part of my life.
+
+With care,
+JABESS ❤️
+    </div>
+  </div>
+</section>
+
+
+<!-- MEMORY GALLERY -->
+
+<section class="section">
+  <div class="section-number">06 — LITTLE MEMORIES</div>
+  <h2>Beautiful moments 🌸</h2>
+
+  <p>
+    A small gallery for the memories you want to remember.
+    Add your own pictures from your phone.
+  </p>
+
+  <div class="gallery" id="gallery">
+
+    <div class="memory">
+      <div class="memory-placeholder">
+        <span>🌹</span>
+        <small>A beautiful memory</small>
+      </div>
+    </div>
+
+    <div class="memory">
+      <div class="memory-placeholder">
+        <span>✨</span>
+        <small>Special moments</small>
+      </div>
+    </div>
+
+  </div>
+
+  <input
+    class="gallery-input"
+    type="file"
+    id="galleryInput"
+    accept="image/*"
+    multiple
+    onchange="addMemories(event)"
+  >
+
+  <p class="muted">
+    Selected pictures are previewed locally and are not uploaded.
+  </p>
+</section>
+
+
+<!-- PRIVACY -->
+
+<section class="section">
+  <div class="section-number">07 — YOUR PRIVACY</div>
+  <h2>Your space, your choice 🔒</h2>
+
+  <p>
+    You decide what you want to share.
+    You can leave questions unanswered and send only the information
+    you are comfortable sharing.
+  </p>
+
+  <button style="width:100%" onclick="openPrivacy()">
+    Read privacy information
+  </button>
+</section>
+
+
+<!-- MESSAGE PREVIEW -->
+
+<section class="section">
+  <div class="section-number">08 — REVIEW YOUR RESPONSE</div>
+  <h2>Before you send ❤️</h2>
+
+  <p>
+    Review your answers and personal message.
+    Nothing is sent automatically.
+  </p>
+
+  <button class="gold" style="width:100%" onclick="showPreview()">
+    👁 Preview my response
+  </button>
+
+  <div class="hidden" id="previewArea" style="margin-top:18px">
+
+    <div class="preview" id="previewText"></div>
+
+    <div class="actions">
+
+      <button class="green" onclick="sendWhatsApp()">
+        💚 Send response to WhatsApp
+      </button>
+
+      <button onclick="saveDraft(true)">
+        💾 Save my draft
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- THANK YOU SCREEN -->
+
+<section class="thankyou" id="thankyou">
+
+  <div class="big">💖</div>
+
+  <div class="eyebrow">A little thank you</div>
+
+  <h2>Thank you, Sipha!</h2>
+
+  <p>
+    Thank you for taking the time to express yourself.
+    Your honesty matters, and your feelings deserve respect.
+  </p>
+
+  <div class="gold-line"></div>
+
+  <h3 style="color:var(--pink)">
+    No pressure. Just understanding. ❤️
+  </h3>
+
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    Back to beginning ↑
+  </button>
+
+</section>
+
+
+<footer>
+  Made with care and honesty ❤️<br>
+  JABESS · A little space for understanding
+</footer>
+
 </div>
 
-<div class="small">
-Made with care · You deserve honesty, and she deserves space to answer freely.
+
+<!-- PRIVACY MODAL -->
+
+<div class="modal" id="privacyModal">
+
+  <div class="modal-content">
+
+    <h2>🔒 Privacy information</h2>
+
+    <p>
+      Your privacy matters.
+    </p>
+
+    <p>
+      1. Your answers are prepared on this device.
+    </p>
+
+    <p>
+      2. Drafts are stored in this browser's local storage.
+      They are not automatically sent to anyone.
+    </p>
+
+    <p>
+      3. Voice recordings are kept locally until you choose
+      to share or download them.
+    </p>
+
+    <p>
+      4. WhatsApp opens only after you choose to send your response.
+      You must press Send inside WhatsApp.
+    </p>
+
+    <p>
+      5. The WhatsApp message contains the answers and personal
+      message you choose to include. It does not automatically
+      attach your voice recording or photos.
+    </p>
+
+    <p>
+      6. This page does not provide end-to-end encrypted storage
+      for drafts. Anyone with access to this browser may be able
+      to access locally stored information.
+    </p>
+
+    <button class="gold" style="width:100%" onclick="closePrivacy()">
+      I understand
+    </button>
+
+  </div>
+
 </div>
 
-</main>
 
 <script>
 
+// ===================================
+// CONFIGURATION
+// ===================================
+
 const WHATSAPP_NUMBER = "250792790939";
 
-const replies = {
- busy: "I've been busy lately.",
- change: "Something has changed.",
- space: "I need some space.",
- talk: "I'd rather explain in my own words."
-};
+const DRAFT_KEY = "jabess_sipha_relationship_draft_v1";
 
-let currentReply = "";
+let selectedEmotion = "";
+let mediaRecorder = null;
+let audioChunks = [];
+let audioBlob = null;
+let audioUrl = null;
 
-function showReply(type){
 
- currentReply = replies[type];
+// ===================================
+// NAVIGATION
+// ===================================
 
- document.getElementById("replyText").textContent =
- "Your selected answer: " + currentReply;
-
- document.getElementById("reply").classList.add("show");
-
- document.getElementById("reply").scrollIntoView({
-  behavior:"smooth",
-  block:"nearest"
- });
-
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
 }
+
+
+// ===================================
+// EMOTION SELECTOR
+// ===================================
+
+function chooseEmotion(element){
+
+  document.querySelectorAll(".emotion").forEach(item=>{
+    item.classList.remove("active");
+  });
+
+  element.classList.add("active");
+
+  selectedEmotion = element.dataset.value;
+
+  saveDraft();
+}
+
+
+// ===================================
+// LOVE LETTER
+// ===================================
+
+function openLetter(){
+  document.getElementById("letter").classList.toggle("show");
+}
+
+
+// ===================================
+// PERSONAL MESSAGE COUNTER
+// ===================================
 
 function updateCounter(){
 
- const message = document.getElementById("personalMessage").value;
+  const value =
+    document.getElementById("personalMessage").value;
 
- document.getElementById("counter").textContent =
- message.length + " / 2000";
+  document.getElementById("counter").textContent =
+    value.length + " / 3000";
+}
+
+
+// ===================================
+// VOICE RECORDING
+// ===================================
+
+async function startRecording(){
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia ||
+     !window.MediaRecorder){
+
+    alert("Voice recording is not supported in this browser or page context. Try a supported browser using HTTPS or localhost.");
+    return;
+  }
+
+  try{
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+
+    audioChunks = [];
+
+    let mimeType = "";
+
+    if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")){
+      mimeType = "audio/webm;codecs=opus";
+    }else if(MediaRecorder.isTypeSupported("audio/mp4")){
+      mimeType = "audio/mp4";
+    }
+
+    mediaRecorder = new MediaRecorder(
+      stream,
+      mimeType ? {mimeType} : {}
+    );
+
+    mediaRecorder.ondataavailable = event=>{
+
+      if(event.data.size > 0){
+        audioChunks.push(event.data);
+      }
+
+    };
+
+    mediaRecorder.onstop = ()=>{
+
+      audioBlob = new Blob(
+        audioChunks,
+        {type:mediaRecorder.mimeType || "audio/webm"}
+      );
+
+      if(audioUrl){
+        URL.revokeObjectURL(audioUrl);
+      }
+
+      audioUrl = URL.createObjectURL(audioBlob);
+
+      const player = document.getElementById("audioPlayer");
+
+      player.src = audioUrl;
+      player.classList.remove("hidden");
+
+      document.getElementById("shareVoiceBtn")
+        .classList.remove("hidden");
+
+      document.getElementById("downloadVoiceBtn")
+        .classList.remove("hidden");
+
+      document.getElementById("voiceStatus")
+        .textContent = "Your recording is ready ❤️";
+
+      stream.getTracks().forEach(track=>track.stop());
+
+    };
+
+    mediaRecorder.start();
+
+    document.getElementById("recordBtn").classList.add("hidden");
+    document.getElementById("stopBtn").classList.remove("hidden");
+
+    document.getElementById("recordingIndicator")
+      .style.display = "block";
+
+    document.getElementById("voiceStatus")
+      .textContent = "Speak from your heart...";
+
+  }catch(error){
+
+    alert("Microphone access failed. Please allow microphone permission and try again.");
+
+  }
 
 }
+
+function stopRecording(){
+
+  if(mediaRecorder && mediaRecorder.state === "recording"){
+
+    mediaRecorder.stop();
+
+    document.getElementById("recordBtn")
+      .classList.remove("hidden");
+
+    document.getElementById("stopBtn")
+      .classList.add("hidden");
+
+    document.getElementById("recordingIndicator")
+      .style.display = "none";
+
+  }
+
+}
+
+
+// ===================================
+// SHARE VOICE
+// ===================================
+
+async function shareVoice(){
+
+  if(!audioBlob){
+    alert("Record a voice message first.");
+    return;
+  }
+
+  const extension = audioBlob.type.includes("mp4")
+    ? "m4a"
+    : "webm";
+
+  const file = new File(
+    [audioBlob],
+    "Sipha-Voice-Message." + extension,
+    {type:audioBlob.type}
+  );
+
+  try{
+
+    if(navigator.canShare &&
+       navigator.canShare({files:[file]}) &&
+       navigator.share){
+
+      await navigator.share({
+        title:"Sipha's voice message",
+        text:"A personal voice message ❤️",
+        files:[file]
+      });
+
+    }else{
+
+      downloadVoice();
+
+      alert("Your voice recording was downloaded. You can attach it manually in WhatsApp.");
+
+    }
+
+  }catch(error){
+
+    if(error.name !== "AbortError"){
+      alert("Sharing was not available. Try downloading the recording instead.");
+    }
+
+  }
+
+}
+
+
+function downloadVoice(){
+
+  if(!audioBlob)return;
+
+  const extension = audioBlob.type.includes("mp4")
+    ? "m4a"
+    : "webm";
+
+  const link = document.createElement("a");
+
+  link.href = audioUrl;
+  link.download = "Sipha-Voice-Message." + extension;
+
+  link.click();
+
+}
+
+
+// ===================================
+// MEMORY GALLERY
+// ===================================
+
+function addMemories(event){
+
+  const files = Array.from(event.target.files || []);
+
+  const gallery = document.getElementById("gallery");
+
+  files.forEach(file=>{
+
+    if(!file.type.startsWith("image/"))return;
+
+    const imageURL = URL.createObjectURL(file);
+
+    const memory = document.createElement("div");
+    memory.className = "memory";
+
+    const image = document.createElement("img");
+    image.src = imageURL;
+    image.alt = "Selected memory";
+
+    memory.appendChild(image);
+
+    gallery.appendChild(memory);
+
+  });
+
+}
+
+
+// ===================================
+// COLLECT RESPONSE
+// ===================================
+
+function collectResponse(){
+
+  return {
+
+    emotion:selectedEmotion,
+
+    questions:{
+      "Why haven't we been talking?":
+        document.getElementById("q1").value,
+
+      "How do you feel about our communication?":
+        document.getElementById("q2").value,
+
+      "Is there something you wish I understood?":
+        document.getElementById("q3").value,
+
+      "What would you like us to do next?":
+        document.getElementById("q4").value
+
+    },
+
+    personalMessage:
+      document.getElementById("personalMessage").value.trim()
+
+  };
+
+}
+
+
+// ===================================
+// MESSAGE BUILDER
+// ===================================
+
+function buildMessage(){
+
+  const response = collectResponse();
+
+  let message =
+    "Hello JABESS ❤️\n\n" +
+    "Here is my response, Sipha's message:\n\n";
+
+  if(response.emotion){
+    message += "MY FEELINGS:\n" +
+      response.emotion + "\n\n";
+  }
+
+  message += "MY ANSWERS:\n";
+
+  for(const [question,answer] of Object.entries(response.questions)){
+
+    if(answer){
+      message += question + "\n" + answer + "\n\n";
+    }
+
+  }
+
+  if(response.personalMessage){
+
+    message +=
+      "MY PERSONAL MESSAGE:\n" +
+      response.personalMessage +
+      "\n\n";
+
+  }
+
+  if(!response.emotion &&
+     !Object.values(response.questions).some(Boolean) &&
+     !response.personalMessage){
+
+    return "";
+
+  }
+
+  message += "Thank you for listening to me. ❤️";
+
+  return message;
+
+}
+
+
+// ===================================
+// MESSAGE PREVIEW
+// ===================================
+
+function showPreview(){
+
+  const message = buildMessage();
+
+  if(!message){
+
+    alert("Please select an emotion, answer a question, or write a personal message.");
+    return;
+
+  }
+
+  document.getElementById("previewText").textContent = message;
+
+  document.getElementById("previewArea")
+    .classList.remove("hidden");
+
+  saveDraft();
+
+  document.getElementById("previewArea").scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+
+}
+
+
+// ===================================
+// WHATSAPP INTEGRATION
+// ===================================
 
 function sendWhatsApp(){
 
- const customMessage =
- document.getElementById("personalMessage").value.trim();
+  const message = buildMessage();
 
- if(!currentReply && !customMessage){
-  alert("Please select an answer or write a message.");
-  return;
- }
+  if(!message){
 
- let message =
- "Hello ❤️\n\nSipha's response:\n";
+    alert("Please write or select at least one response.");
+    return;
 
- if(currentReply){
-  message += "\nSelected answer:\n" + currentReply;
- }
+  }
 
- if(customMessage){
-  message += "\n\nHer personal message:\n" + customMessage;
- }
+  const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
 
- message += "\n\nThank you for asking me. ❤️";
+  // Open WhatsApp from the user's button action.
 
- const url =
- "https://wa.me/" + WHATSAPP_NUMBER +
- "?text=" + encodeURIComponent(message);
+  window.open(url,"_blank");
 
- window.open(url,"_blank");
+  // Show a thank-you screen.
+  // This does not mean the message was delivered.
+
+  document.getElementById("thankyou")
+    .classList.add("show");
+
+  setTimeout(()=>{
+
+    document.getElementById("thankyou").scrollIntoView({
+      behavior:"smooth"
+    });
+
+  },300);
 
 }
 
-function closeReply(){
- document.getElementById("reply").classList.remove("show");
+
+// ===================================
+// SAVE DRAFT
+// ===================================
+
+function saveDraft(showNotice=false){
+
+  const draft = {
+
+    emotion:selectedEmotion,
+
+    q1:document.getElementById("q1").value,
+    q2:document.getElementById("q2").value,
+    q3:document.getElementById("q3").value,
+    q4:document.getElementById("q4").value,
+
+    personalMessage:
+      document.getElementById("personalMessage").value
+
+  };
+
+  try{
+
+    localStorage.setItem(
+      DRAFT_KEY,
+      JSON.stringify(draft)
+    );
+
+    if(showNotice){
+      alert("Your draft has been saved on this device. ❤️");
+    }
+
+  }catch(error){
+
+    if(showNotice){
+      alert("Could not save your draft. Check browser storage.");
+    }
+
+  }
+
 }
+
+
+// ===================================
+// RESTORE DRAFT
+// ===================================
+
+function loadDraft(){
+
+  try{
+
+    const saved = localStorage.getItem(DRAFT_KEY);
+
+    if(!saved)return;
+
+    const draft = JSON.parse(saved);
+
+    selectedEmotion = draft.emotion || "";
+
+    if(selectedEmotion){
+
+      document.querySelectorAll(".emotion").forEach(item=>{
+
+        if(item.dataset.value === selectedEmotion){
+          item.classList.add("active");
+        }
+
+      });
+
+    }
+
+    ["q1","q2","q3","q4"].forEach(id=>{
+
+      document.getElementById(id).value =
+        draft[id] || "";
+
+    });
+
+    document.getElementById("personalMessage").value =
+      draft.personalMessage || "";
+
+    updateCounter();
+
+  }catch(error){
+
+    console.log("Could not restore draft.");
+
+  }
+
+}
+
+
+// Automatically save changes to the answers.
+
+["q1","q2","q3","q4"].forEach(id=>{
+
+  document.getElementById(id).addEventListener(
+    "change",
+    saveDraft
+  );
+
+});
+
+
+// ===================================
+// PRIVACY
+// ===================================
+
+function openPrivacy(){
+
+  document.getElementById("privacyModal")
+    .classList.add("show");
+
+}
+
+function closePrivacy(){
+
+  document.getElementById("privacyModal")
+    .classList.remove("show");
+
+}
+
+
+// ===================================
+// INITIALIZE
+// ===================================
+
+loadDraft();
+
+updateCounter();
 
 </script>
 
