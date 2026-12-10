@@ -1,104 +1,183 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d17">
-  <meta name="description" content="Private administration for the Sipha and JABESS shared journal.">
-  <title>Private Admin · Sipha & JABESS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+
+  <title>JABESS | Admin Dashboard</title>
+
   <link rel="stylesheet" href="./admin.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script src="./admin.js" defer></script>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./admin.html" aria-label="Sipha and JABESS admin home">
-        <span class="brand-mark">S<span>♡</span>J</span>
-        <span><strong>SIPHA <i>&</i> JABESS</strong><small>PRIVATE JOURNAL · ADMIN</small></span>
-      </a>
-      <div class="top-actions">
-        <span id="connection-status" class="status-pill"><span class="status-dot"></span> Connecting</span>
-        <button id="logout-button" class="button button-quiet hidden" type="button">Log out</button>
-      </div>
+  <main class="admin-container">
+
+    <header class="admin-header">
+      <h1>JABESS</h1>
+      <p>Administration Panel</p>
     </header>
 
-    <section id="login-view" class="login-layout">
-      <div class="login-copy">
-        <p class="eyebrow">A PRIVATE SPACE FOR TWO</p>
-        <h1>Every memory<br>has a <em>place.</em></h1>
-        <p class="lead">A quiet corner to care for the memories, words and moments you share.</p>
-        <div class="ornament"><span></span> ✧ <span></span></div>
-        <p class="small-note">ADMIN ACCESS · AUTHORIZED ACCOUNTS ONLY</p>
+    <!-- LOGIN SECTION -->
+    <section id="login-section" class="admin-section">
+      <div class="admin-card">
+        <h2>Admin Login</h2>
+        <p>Sign in to access your administration dashboard.</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button
+            id="login-button"
+            class="button button-primary full"
+            type="submit"
+          >
+            Sign In
+          </button>
+
+          <!-- FIX: This element is required by admin.js -->
+          <button
+            id="forgot-password-button"
+            class="button button-quiet full"
+            type="button"
+          >
+            Forgot password?
+          </button>
+
+          <p id="login-error" class="error-message" role="alert"></p>
+        </form>
       </div>
-      <form id="login-form" class="glass-card login-card">
-        <div class="card-kicker">WELCOME BACK</div>
-        <h2>Sign in</h2>
-        <p class="muted">Use your administrator email and password.</p>
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required maxlength="254">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required minlength="8">
-        <button id="login-button" class="button button-primary full" type="submit">Enter private journal <span>↗</span></button>
-        <p id="login-error" class="message error-message" role="alert" aria-live="polite"></p>
-        <p class="tiny">Your password is sent to Supabase Auth over HTTPS. It is not stored in this website.</p>
-      </form>
     </section>
 
-    <section id="dashboard-view" class="hidden">
-      <div class="welcome-row">
-        <div><p class="eyebrow">YOUR PRIVATE CONTROL ROOM</p><h1>Admin <em>dashboard.</em></h1><p class="muted">Manage shared access and review activity recorded inside this journal.</p></div>
-        <button id="refresh-button" class="button button-outline" type="button">↻ Refresh</button>
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard-section" class="admin-section" hidden>
+
+      <div class="dashboard-header">
+        <div>
+          <h2>Dashboard</h2>
+          <p>Manage your JABESS platform.</p>
+        </div>
+
+        <button
+          id="logout-button"
+          class="button button-quiet"
+          type="button"
+        >
+          Logout
+        </button>
       </div>
 
-      <div class="stats-grid">
-        <article class="stat-card"><span class="stat-icon">♡</span><p>Journal members</p><strong id="member-count">—</strong><small>Current authorized members</small></article>
-        <article class="stat-card"><span class="stat-icon">✎</span><p>Entries loaded</p><strong id="entry-count">—</strong><small>Latest 20 entries</small></article>
-        <article class="stat-card"><span class="stat-icon">✧</span><p>Events loaded</p><strong id="event-count">—</strong><small>Latest 40 recorded events</small></article>
+      <!-- STATISTICS -->
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <h3>Total Members</h3>
+          <p id="total-members">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Entries</h3>
+          <p id="total-entries">0</p>
+        </div>
       </div>
 
-      <div class="content-grid">
-        <section class="panel">
-          <div class="panel-heading"><div><p class="eyebrow">SHARED ACCESS</p><h2>Invite a member</h2></div><span class="heading-symbol">＋</span></div>
-          <p class="muted">Add an existing account or invite someone by email. Only invite someone who agrees to join this shared journal.</p>
-          <form id="invite-form" class="invite-form">
-            <label for="invite-email">Email address</label>
-            <input id="invite-email" type="email" placeholder="sipha@example.com" required maxlength="254">
-            <label for="invite-name">Display name</label>
-            <input id="invite-name" type="text" placeholder="Sipha" required maxlength="40">
-            <button id="invite-button" class="button button-primary full" type="submit">Add / invite member</button>
-            <p id="invite-message" class="message" role="status" aria-live="polite"></p>
-          </form>
-          <div class="divider"></div>
-          <div class="panel-heading compact"><h3>Members</h3><span id="member-total-label" class="muted">—</span></div>
-          <div id="members-list" class="stack-list"><p class="empty-state">Sign in to load members.</p></div>
-        </section>
+      <!-- MEMBER MANAGEMENT -->
+      <section class="admin-card">
+        <h2>Member Management</h2>
 
-        <section class="panel">
-          <div class="panel-heading"><div><p class="eyebrow">THE MEMORIES</p><h2>Recent journal entries</h2></div><span class="heading-symbol">♡</span></div>
-          <div id="entries-list" class="entry-list"><p class="empty-state">Entries will appear here.</p></div>
-        </section>
-      </div>
+        <form id="invite-form">
+          <div class="form-group">
+            <label for="member-email">Member email</label>
+            <input
+              id="member-email"
+              type="email"
+              placeholder="Enter member email"
+              required
+            >
+          </div>
 
-      <section class="panel activity-panel">
-        <div class="panel-heading"><div><p class="eyebrow">TRANSPARENCY</p><h2>Journal activity</h2></div><span class="heading-symbol">◷</span></div>
-        <p class="muted">This log shows actions recorded by the journal backend. It does not monitor phones, private chats, browsing, or location.</p>
-        <div id="activity-list" class="activity-list"><p class="empty-state">Activity will appear here.</p></div>
+          <button
+            id="invite-button"
+            class="button button-primary"
+            type="submit"
+          >
+            Add Member
+          </button>
+
+          <p id="invite-message" role="status"></p>
+        </form>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="members-list">
+              <tr>
+                <td colspan="2">No members loaded.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
-      <div id="dashboard-error" class="message error-message" role="alert" aria-live="polite"></div>
+
+      <!-- ENTRIES -->
+      <section class="admin-card">
+        <div class="section-heading">
+          <h2>Platform Entries</h2>
+
+          <button
+            id="refresh-button"
+            class="button button-quiet"
+            type="button"
+          >
+            Refresh
+          </button>
+        </div>
+
+        <div id="entries-list">
+          <p>No entries loaded.</p>
+        </div>
+      </section>
+
+      <p id="dashboard-error" class="error-message" role="alert"></p>
+
     </section>
 
-    <footer class="footer">
-      <span>Made with care <b>♡</b></span>
-      <span>Private by design · Authorized access only</span>
+    <footer class="admin-footer">
+      <p>JABESS Administration System</p>
     </footer>
-  </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
 </body>
 </html>
