@@ -44,8 +44,17 @@
   };
 
   async function adminRequest(action, payload = {}) {
+    // Always attach the signed-in user's access token explicitly. The publishable
+    // key identifies the project; it is NOT a user session/JWT.
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    const accessToken = sessionData?.session?.access_token;
+    if (sessionError || !accessToken) {
+      throw new Error("Your login session is missing. Sign in again, then retry.");
+    }
+
     const { data, error } = await client.functions.invoke("journal-admin", {
-      body: { action, ...payload }
+      body: { action, ...payload },
+      headers: { Authorization: `Bearer ${accessToken}` }
     });
     if (error) {
       let detail = error.message || "Request failed";
