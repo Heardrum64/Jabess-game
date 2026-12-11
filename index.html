@@ -2,123 +2,431 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#190b15">
-  <title>For Sipha ❤️</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190b15">
+<title>For Sipha ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 20px;
+  background: radial-gradient(circle at top, #61263f, #190b15 70%);
+  color: white;
+  font-family: Georgia, serif;
+}
+
+.container {
+  max-width: 460px;
+  margin: 35px auto;
+  padding: 30px 23px;
+  text-align: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 25px;
+  box-shadow: 0 15px 50px #0006;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.heart {
+  font-size: 55px;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.subtitle {
+  color: #f5a8c3;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 15px 0;
+}
+
+h1 {
+  font-size: 45px;
+  margin: 20px 0;
+}
+
+h1 span, h2 {
+  color: #ff91b5;
+}
+
+.message {
+  color: #e9dce2;
+  line-height: 1.9;
+  font-size: 15px;
+  margin: 20px 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid #77445b;
+  border-radius: 12px;
+  background: #281522;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #c6a7b5;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  text-align: left;
+  color: #ffc0d5;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#ff709e,#c72e69);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 65px;
+}
+
+.toggle {
+  position: absolute;
+  right: 12px;
+  top: 19px;
+  width: auto;
+  padding: 5px;
+  margin: 0;
+  background: transparent;
+  color: #ffb3ce;
+}
+
+#error {
+  color: #ff91b5;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+footer {
+  color: #c69bab;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  pointer-events: none;
+  animation: floatUp 7s linear forwards;
+  z-index: -1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <!-- LOGIN SCREEN -->
-  <section class="login-container" id="loginPage">
+<!-- LOGIN PAGE -->
+<section class="container" id="loginPage">
 
-    <div class="heart">❤️</div>
+  <div class="heart">❤️</div>
 
-    <p class="subtitle">A SPECIAL MESSAGE FOR YOU</p>
+  <p class="subtitle">A SPECIAL MESSAGE FOR YOU</p>
 
-    <h1>Welcome,<br><span>Sipha</span></h1>
+  <h1>Welcome,<br><span>Sipha</span></h1>
 
-    <p class="message">
-      Someone has prepared something special for you.
-      Please enter your details to continue.
-    </p>
+  <p class="message">
+    Someone has prepared something special for you.
+    A little message from the heart.
+  </p>
 
-    <form id="loginForm">
+  <form id="loginForm">
 
-      <input
-        type="text"
-        id="username"
-        placeholder="Your name"
-        autocomplete="username"
-        required
-      >
+    <input
+      type="text"
+      id="username"
+      placeholder="Your name"
+      autocomplete="username"
+      required
+    >
 
+    <div class="password-box">
       <input
         type="password"
         id="password"
-        placeholder="Enter your password"
+        placeholder="Your special password"
         autocomplete="current-password"
         required
       >
 
-      <button type="submit">Open My Letter ❤️</button>
+      <button
+        type="button"
+        class="toggle"
+        onclick="togglePassword()"
+      >Show</button>
+    </div>
 
-      <p id="loginError"></p>
+    <button type="submit">Open My Letter ❤️</button>
 
-    </form>
+    <p id="error"></p>
 
-    <footer>Made with love by JABESS</footer>
+  </form>
 
-  </section>
+  <footer>Made with love by JABESS</footer>
+</section>
 
 
-  <!-- APOLOGY PAGE -->
-  <main class="container hidden" id="apologyPage">
+<!-- APOLOGY PAGE -->
+<main class="container hidden" id="apologyPage">
 
-    <div class="heart">❤️</div>
+  <div class="heart">❤️</div>
 
-    <p class="subtitle">A MESSAGE FROM JABESS</p>
+  <p class="subtitle">A MESSAGE FROM JABESS</p>
 
-    <h1>I'm Sorry,<br><span>Sipha.</span></h1>
+  <h1>I'm Sorry,<br><span>Sipha.</span></h1>
 
-    <p class="message">
-      I know that sometimes words cannot fix everything,
-      but I want you to know that your feelings matter to me.
-      I'm sorry for the moments I made you feel sad,
-      misunderstood, or unappreciated.
-    </p>
+  <p class="message">
+    I know that sometimes words cannot fix everything,
+    but I want you to know that your feelings matter to me.
+    I'm sorry for the moments I made you feel sad,
+    misunderstood, or unappreciated.
+  </p>
 
-    <p class="message">
-      I don't expect everything to become perfect immediately.
-      I just want us to understand each other better,
-      communicate honestly, and give each other the care we deserve.
-    </p>
+  <p class="message">
+    I don't expect everything to become perfect immediately.
+    I just want us to understand each other better,
+    communicate honestly, and give each other the care we deserve.
+  </p>
 
-    <h2>Can we talk? ❤️</h2>
+  <p class="message">
+    You matter to me, Sipha. I want to listen,
+    understand your feelings, and become better.
+    ❤️
+  </p>
 
-    <p class="subtitle">I'd really love to hear how you feel.</p>
+  <h2>Can we talk? ❤️</h2>
 
-    <form id="responseForm">
+  <p class="subtitle">Your feelings matter to me.</p>
 
-      <label>How are you feeling?</label>
+  <form id="responseForm">
 
-      <select id="feeling" required>
-        <option value="">Choose your feelings</option>
-        <option>Happy</option>
-        <option>Sad</option>
-        <option>Disappointed</option>
-        <option>Angry</option>
-        <option>Confused</option>
-        <option>I feel loved</option>
-        <option>I'm still hurt</option>
-      </select>
+    <label>How are you feeling?</label>
 
-      <label>What would you like me to understand?</label>
+    <select id="feeling" required>
+      <option value="">Choose your feelings</option>
+      <option>Happy</option>
+      <option>Sad</option>
+      <option>Disappointed</option>
+      <option>Angry</option>
+      <option>Confused</option>
+      <option>I feel loved</option>
+      <option>I'm still hurt</option>
+    </select>
 
-      <textarea id="response"
-        placeholder="Tell me honestly how you feel..."
-        required></textarea>
+    <label>What would you like me to understand?</label>
 
-      <label>What should we do next?</label>
+    <textarea
+      id="response"
+      placeholder="Tell me honestly how you feel..."
+      required
+    ></textarea>
 
-      <select id="nextStep" required>
-        <option value="">Choose an option</option>
-        <option>Let's talk</option>
-        <option>Let's work things out</option>
-        <option>I need some time</option>
-        <option>Let's start again</option>
-      </select>
+    <label>What should we do next?</label>
 
-      <button type="submit">Send My Response ❤️</button>
+    <select id="nextStep" required>
+      <option value="">Choose an option</option>
+      <option>Let's talk</option>
+      <option>Let's work things out</option>
+      <option>I need some time</option>
+      <option>Let's start again</option>
+    </select>
 
-    </form>
+    <button type="submit">
+      Send My Response ❤️
+    </button>
 
-    <footer>Made with love by JABESS ❤️</footer>
+  </form>
 
-  </main>
+  <footer>Forever with honesty and care — JABESS ❤️</footer>
 
-  <script src="script.js"></script>
+</main>
+
+
+<script>
+// =================================
+// LOGIN CONFIGURATION
+// =================================
+
+const LOGIN_NAME = "Sipha";
+const LOGIN_PASSWORD = "Sipha2026Love";
+
+function togglePassword() {
+  const field = document.getElementById("password");
+  const button = document.querySelector(".toggle");
+
+  if (field.type === "password") {
+    field.type = "text";
+    button.textContent = "Hide";
+  } else {
+    field.type = "password";
+    button.textContent = "Show";
+  }
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const error = document.getElementById("error");
+
+  if (
+    username.toLowerCase() === LOGIN_NAME.toLowerCase() &&
+    password === LOGIN_PASSWORD
+  ) {
+
+    document.getElementById("loginPage")
+      .classList.add("hidden");
+
+    document.getElementById("apologyPage")
+      .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+  } else {
+    error.textContent =
+      "Incorrect details. Please try again ❤️";
+  }
+
+});
+
+
+// =================================
+// WHATSAPP RESPONSE SYSTEM
+// =================================
+
+document.getElementById("responseForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const feeling =
+    document.getElementById("feeling").value;
+
+  const response =
+    document.getElementById("response").value.trim();
+
+  const nextStep =
+    document.getElementById("nextStep").value;
+
+  if (!feeling || !response || !nextStep) return;
+
+  const message = `
+Hello JABESS ❤️
+
+Here is my response from the apology page.
+
+MY FEELINGS:
+${feeling}
+
+MY MESSAGE:
+${response}
+
+WHAT I WANT NEXT:
+${nextStep}
+
+From Sipha ❤️
+`;
+
+  const phoneNumber = "250792790939";
+
+  const whatsappURL =
+    "https://wa.me/" + phoneNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+});
+
+
+// =================================
+// FLOATING HEART ANIMATION
+// =================================
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "floating";
+
+  heart.textContent =
+    ["❤️","💕","💗","💖"][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.animationDuration =
+    (5 + Math.random()*4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 900);
+</script>
 
 </body>
 </html>
