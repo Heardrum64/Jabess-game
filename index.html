@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#190b15">
+  <title>For Sipha ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <section class="login-container" id="loginPage">
+
+    <div class="heart">❤️</div>
+
+    <p class="subtitle">A SPECIAL MESSAGE FOR YOU</p>
+
+    <h1>Welcome,<br><span>Sipha</span></h1>
+
+    <p class="message">
+      Someone has prepared something special for you.
+      Please enter your details to continue.
+    </p>
+
+    <form id="loginForm">
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Your name"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit">Open My Letter ❤️</button>
+
+      <p id="loginError"></p>
+
+    </form>
+
+    <footer>Made with love by JABESS</footer>
+
+  </section>
+
+
+  <!-- APOLOGY PAGE -->
+  <main class="container hidden" id="apologyPage">
+
+    <div class="heart">❤️</div>
+
+    <p class="subtitle">A MESSAGE FROM JABESS</p>
+
+    <h1>I'm Sorry,<br><span>Sipha.</span></h1>
+
+    <p class="message">
+      I know that sometimes words cannot fix everything,
+      but I want you to know that your feelings matter to me.
+      I'm sorry for the moments I made you feel sad,
+      misunderstood, or unappreciated.
+    </p>
+
+    <p class="message">
+      I don't expect everything to become perfect immediately.
+      I just want us to understand each other better,
+      communicate honestly, and give each other the care we deserve.
+    </p>
+
+    <h2>Can we talk? ❤️</h2>
+
+    <p class="subtitle">I'd really love to hear how you feel.</p>
+
+    <form id="responseForm">
+
+      <label>How are you feeling?</label>
+
+      <select id="feeling" required>
+        <option value="">Choose your feelings</option>
+        <option>Happy</option>
+        <option>Sad</option>
+        <option>Disappointed</option>
+        <option>Angry</option>
+        <option>Confused</option>
+        <option>I feel loved</option>
+        <option>I'm still hurt</option>
+      </select>
+
+      <label>What would you like me to understand?</label>
+
+      <textarea id="response"
+        placeholder="Tell me honestly how you feel..."
+        required></textarea>
+
+      <label>What should we do next?</label>
+
+      <select id="nextStep" required>
+        <option value="">Choose an option</option>
+        <option>Let's talk</option>
+        <option>Let's work things out</option>
+        <option>I need some time</option>
+        <option>Let's start again</option>
+      </select>
+
+      <button type="submit">Send My Response ❤️</button>
+
+    </form>
+
+    <footer>Made with love by JABESS ❤️</footer>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
