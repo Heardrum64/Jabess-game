@@ -183,8 +183,8 @@ footer {
   <h1>Welcome,<br><span>Sipha</span></h1>
 
   <p class="message">
-    Someone has prepared something special for you.
-    A little message from the heart.
+    Tumaze iminsi myinshi tutavugana niyompamvu nategueye ibi.
+    A little message from my heart.
   </p>
 
   <form id="loginForm">
@@ -219,7 +219,7 @@ footer {
 
   </form>
 
-  <footer>Made with love by JABESS</footer>
+  <footer>created by me for you</footer>
 </section>
 
 
@@ -228,9 +228,9 @@ footer {
 
   <div class="heart">❤️</div>
 
-  <p class="subtitle">A MESSAGE FROM JABESS</p>
+  <p class="subtitle">THIS IS MESSAGE FROM ME</p>
 
-  <h1>I'm Sorry,<br><span>Sipha.</span></h1>
+  <h1>Umbabarire,<br><span>Sipha.</span></h1>
 
   <p class="message">
     I know that sometimes words cannot fix everything,
@@ -253,43 +253,38 @@ footer {
 
   <h2>Can we talk? ❤️</h2>
 
-  <p class="subtitle">Your feelings matter to me.</p>
+  <p class="subtitle">sinzi neza niba Umbabarire gusa icyonkoze ni ukugusaba imbabazi.</p>
 
   <form id="responseForm">
 
-    <label>How are you feeling?</label>
+    <label>urambabariye se?</label>
 
     <select id="feeling" required>
-      <option value="">Choose your feelings</option>
-      <option>Happy</option>
-      <option>Sad</option>
-      <option>Disappointed</option>
-      <option>Angry</option>
-      <option>Confused</option>
-      <option>I feel loved</option>
-      <option>I'm still hurt</option>
+      <option value="">hitamo</option>
+      <option>yego</option>
+      <option>oya</option>
     </select>
 
-    <label>What would you like me to understand?</label>
+    <label>mbwira icyo wumva nahindura noneho tukabana neza?</label>
 
     <textarea
       id="response"
-      placeholder="Tell me honestly how you feel..."
+      placeholder="Tell me honestly..."
       required
     ></textarea>
 
-    <label>What should we do next?</label>
+    <label>Nirihe kosa muri Aya nakoze rikakubangamira cyane ?</label>
 
     <select id="nextStep" required>
       <option value="">Choose an option</option>
-      <option>Let's talk</option>
-      <option>Let's work things out</option>
-      <option>I need some time</option>
-      <option>Let's start again</option>
+      <option>kukubeshya</option>
+      <option>kutakwandikira</option>
+      <option>cyangwa kukwirengagiza</option>
+      
     </select>
 
     <button type="submit">
-      Send My Response ❤️
+      Send your Response ❤️
     </button>
 
   </form>
@@ -305,7 +300,7 @@ footer {
 // =================================
 
 const LOGIN_NAME = "Sipha";
-const LOGIN_PASSWORD = "Sipha2026Love";
+const LOGIN_PASSWORD = "mylove";
 
 function togglePassword() {
   const field = document.getElementById("password");
@@ -377,18 +372,18 @@ document.getElementById("responseForm")
   const message = `
 Hello JABESS ❤️
 
-Here is my response from the apology page.
+response from sipha.
 
-MY FEELINGS:
+urambabariye se:
 ${feeling}
 
-MY MESSAGE:
+mbwira icyo wumva nahindura noneho tukabana neza?:
 ${response}
 
-WHAT I WANT NEXT:
+Nirihe kosa muri Aya nakoze rikakubangamira cyane ?:
 ${nextStep}
 
-From Sipha ❤️
+From Sipha 
 `;
 
   const phoneNumber = "250792790939";
