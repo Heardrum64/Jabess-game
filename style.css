@@ -1,0 +1,258 @@
+
+/* =========================
+   KEVIN'S BIRTHDAY WEBSITE
+   BLACK & GOLD THEME
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d6ad55;
+    --light-gold: #f9e4a7;
+    --black: #080808;
+    --dark: #111111;
+    --white: #f5f1e8;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #29200e 0%, #101010 45%, #050505 100%);
+    color: var(--white);
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.top-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.gold-line {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 35px 22px;
+    border: 1px solid rgba(214, 173, 85, 0.3);
+    background: rgba(10, 10, 10, 0.72);
+    box-shadow: 0 0 60px rgba(214, 173, 85, 0.06);
+    backdrop-filter: blur(10px);
+    animation: appear 1.2s ease;
+}
+
+.crown {
+    font-size: 48px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px rgba(214, 173, 85, 0.6);
+}
+
+.intro {
+    color: var(--gold);
+    font: 11px Arial, sans-serif;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 54px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.name {
+    font-size: clamp(55px, 15vw, 100px);
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(214, 173, 85, 0.3);
+    margin: 5px 0 20px;
+}
+
+.name span {
+    color: var(--white);
+}
+
+.gold-divider {
+    width: 75px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.message {
+    max-width: 450px;
+    margin: auto;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #c6c0b4;
+}
+
+.birthday-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0;
+    color: var(--gold);
+}
+
+.birthday-date > span {
+    font-size: 55px;
+    line-height: 1;
+}
+
+.birthday-date div {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 5px;
+    font-family: Arial, sans-serif;
+}
+
+.birthday-date strong {
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.birthday-date small {
+    color: #b9ad91;
+    letter-spacing: 3px;
+}
+
+.celebrate-btn {
+    padding: 16px 25px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, #f4d78c, #b88a35);
+    color: #100d06;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.celebrate-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(214, 173, 85, 0.3);
+}
+
+.celebrate-btn span {
+    margin-left: 10px;
+}
+
+.surprise {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(214, 173, 85, 0.3);
+    animation: appear 0.8s ease;
+}
+
+.surprise-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.surprise h3 {
+    color: var(--gold);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.surprise p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #d0c8b9;
+}
+
+.surprise h4 {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font: bold 12px Arial, sans-serif;
+    margin-top: 22px;
+}
+
+.signature {
+    margin-top: 18px;
+    color: #bca16a;
+    font-style: italic;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 3px;
+    color: #9b8659;
+}
+
+footer span {
+    display: block;
+    margin-top: 10px;
+    color: var(--gold);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 380px) {
+    .hero {
+        padding: 28px 15px;
+    }
+
+    .top-label {
+        letter-spacing: 2px;
+        font-size: 9px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+}
