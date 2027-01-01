@@ -76,4 +76,4 @@ ${message}
 });
 
 // Welcome message in console
-console.log("NEW YEAR 2027 website loaded successfully 🎆");
+console.log("NEW YEAR 2027 website loaded successfully 🎆")
