@@ -3,78 +3,116 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="A special birthday celebration for Kevin.">
-    <title>Happy Birthday Kevin 🎂</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090909">
+
+    <title>New Year 2027 | A New Chapter</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <canvas id="particles"></canvas>
+    <header class="navbar">
+        <a href="#" class="logo">NY<span>27</span></a>
 
-    <main class="container">
+        <div class="nav-label">SPECIAL CELEBRATION</div>
+    </header>
 
-        <div class="top-label">
-            <span class="gold-line"></span>
-            A SPECIAL CELEBRATION
-            <span class="gold-line"></span>
-        </div>
+    <main>
 
         <section class="hero">
 
-            <div class="crown">♛</div>
+            <div class="gold-line"></div>
 
-            <p class="intro">TODAY IS ALL ABOUT YOU</p>
-
-            <h1>Happy Birthday</h1>
-
-            <h2 class="name">KEVIN<span>.</span></h2>
-
-            <div class="gold-divider"></div>
-
-            <p class="message">
-                Today is not just another day.
-                It's a celebration of an amazing person,
-                unforgettable memories and a new chapter
-                filled with endless possibilities.
+            <p class="eyebrow">
+                ✨ A SPECIAL MESSAGE FOR YOU
             </p>
 
-            <div class="birthday-date">
-                <span>19</span>
-                <div>
-                    <strong>DECEMBER</strong>
-                    <small>2026</small>
-                </div>
-            </div>
+            <h1>
+                Welcome to<br>
+                <span>2027</span>
+            </h1>
 
-            <button id="celebrateBtn" class="celebrate-btn">
-                OPEN YOUR SURPRISE
-                <span>✦</span>
+            <p class="description">
+                A new year. New opportunities.
+                New memories waiting to be created.
+            </p>
+
+            <button class="primary-btn"
+                    onclick="openMessage()">
+                Share Something With Me
+                <span>→</span>
             </button>
 
-            <div id="surprise" class="surprise hidden">
-                <div class="surprise-icon">🎂</div>
-                <h3>Cheers to You, Kevin!</h3>
+            <p class="small-text">
+                Your stories, wishes and surprises matter.
+            </p>
+
+        </section>
+
+        <section class="message-section" id="messageSection">
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR SPACE</p>
+
+                <h2>Something to <span>Share?</span></h2>
+
                 <p>
-                    May your journey be filled with success,
-                    happiness, good health and incredible
-                    opportunities. Keep shining, keep growing,
-                    and never stop being yourself.
+                    Tell me what's happening in your life.
+                    I would love to hear from you.
                 </p>
-                <h4>HAVE AN AMAZING BIRTHDAY!</h4>
-                <div class="signature">From your friend ❤️</div>
             </div>
+
+            <form id="messageForm">
+
+                <label>Your name</label>
+
+                <input
+                    type="text"
+                    id="sender"
+                    placeholder="Enter your name"
+                    maxlength="60"
+                >
+
+                <label>What would you like to share?</label>
+
+                <select id="category">
+                    <option>New Year Wishes</option>
+                    <option>Personal News</option>
+                    <option>My Story</option>
+                    <option>My Achievements</option>
+                    <option>A Surprise</option>
+                    <option>Something Else</option>
+                </select>
+
+                <label>Your message</label>
+
+                <textarea
+                    id="message"
+                    placeholder="Write something special..."
+                    rows="6"
+                    required
+                ></textarea>
+
+                <button type="submit" class="primary-btn">
+                    Send Through WhatsApp →
+                </button>
+
+            </form>
 
         </section>
 
         <footer>
-            <p>MADE WITH ❤️ FOR KEVIN</p>
-            <span>✦ 2026 ✦</span>
+            <p>Made with ❤️ for the people who matter.</p>
+            <p>NEW YEAR 2027 ©</p>
         </footer>
 
     </main>
 
-    <script src="script.js"></script>
+    <script src="app.js"></script>
+
 </body>
 </html>
