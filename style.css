@@ -1,8 +1,19 @@
 
-/* =========================
-   KEVIN'S BIRTHDAY WEBSITE
-   BLACK & GOLD THEME
-========================= */
+/* =================================
+   NEW YEAR 2027
+   Premium Black & Gold Theme
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #090909;
+    --surface: #141414;
+    --gold: #d6b66e;
+    --light-gold: #f5dfaa;
+    --white: #ffffff;
+    --muted: #999999;
+}
 
 * {
     margin: 0;
@@ -10,249 +21,240 @@
     box-sizing: border-box;
 }
 
-:root {
-    --gold: #d6ad55;
-    --light-gold: #f9e4a7;
-    --black: #080808;
-    --dark: #111111;
-    --white: #f5f1e8;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #29200e 0%, #101010 45%, #050505 100%);
+    background: var(--background);
     color: var(--white);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
 }
 
-#particles {
-    position: fixed;
-    inset: 0;
+/* NAVIGATION */
+
+.navbar {
     width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(214,182,110,0.15);
 }
 
-.container {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
+.logo {
+    text-decoration: none;
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 85vh;
+    padding: 100px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 35px 20px;
-}
+    text-align: center;
+    position: relative;
 
-.top-label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--gold);
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-bottom: 35px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(214,182,110,0.12),
+            transparent 65%
+        );
 }
 
 .gold-line {
-    width: 30px;
-    height: 1px;
-    background: var(--gold);
-}
-
-.hero {
-    width: 100%;
-    max-width: 650px;
-    text-align: center;
-    padding: 35px 22px;
-    border: 1px solid rgba(214, 173, 85, 0.3);
-    background: rgba(10, 10, 10, 0.72);
-    box-shadow: 0 0 60px rgba(214, 173, 85, 0.06);
-    backdrop-filter: blur(10px);
-    animation: appear 1.2s ease;
-}
-
-.crown {
-    font-size: 48px;
-    color: var(--gold);
-    margin-bottom: 20px;
-    text-shadow: 0 0 25px rgba(214, 173, 85, 0.6);
-}
-
-.intro {
-    color: var(--gold);
-    font: 11px Arial, sans-serif;
-    letter-spacing: 5px;
-    margin-bottom: 18px;
-}
-
-h1 {
-    font-size: clamp(30px, 8vw, 54px);
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-.name {
-    font-size: clamp(55px, 15vw, 100px);
-    letter-spacing: 5px;
-    color: var(--gold);
-    text-shadow: 0 0 30px rgba(214, 173, 85, 0.3);
-    margin: 5px 0 20px;
-}
-
-.name span {
-    color: var(--white);
-}
-
-.gold-divider {
-    width: 75px;
+    width: 55px;
     height: 2px;
     background: var(--gold);
-    margin: 20px auto;
+    margin-bottom: 35px;
 }
 
-.message {
-    max-width: 450px;
-    margin: auto;
-    font-size: 15px;
-    line-height: 1.9;
-    color: #c6c0b4;
-}
-
-.birthday-date {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin: 30px 0;
+.eyebrow {
     color: var(--gold);
-}
-
-.birthday-date > span {
-    font-size: 55px;
-    line-height: 1;
-}
-
-.birthday-date div {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    gap: 5px;
-    font-family: Arial, sans-serif;
-}
-
-.birthday-date strong {
-    letter-spacing: 3px;
-    font-size: 13px;
-}
-
-.birthday-date small {
-    color: #b9ad91;
-    letter-spacing: 3px;
-}
-
-.celebrate-btn {
-    padding: 16px 25px;
-    border: 1px solid var(--gold);
-    background: linear-gradient(135deg, #f4d78c, #b88a35);
-    color: #100d06;
-    font-weight: bold;
-    letter-spacing: 2px;
     font-size: 11px;
-    cursor: pointer;
-    transition: 0.3s;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
 }
 
-.celebrate-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(214, 173, 85, 0.3);
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 13vw, 120px);
+    line-height: 0.95;
+    font-weight: 500;
 }
 
-.celebrate-btn span {
-    margin-left: 10px;
+.hero h1 span {
+    color: var(--gold);
+    font-size: 1.2em;
 }
 
-.surprise {
+.description {
+    max-width: 420px;
     margin-top: 30px;
-    padding-top: 25px;
-    border-top: 1px solid rgba(214, 173, 85, 0.3);
-    animation: appear 0.8s ease;
-}
-
-.surprise-icon {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.surprise h3 {
-    color: var(--gold);
-    font-size: 26px;
-    margin-bottom: 15px;
-}
-
-.surprise p {
+    color: var(--muted);
+    line-height: 1.8;
     font-size: 14px;
-    line-height: 1.9;
-    color: #d0c8b9;
 }
 
-.surprise h4 {
-    color: var(--gold);
-    letter-spacing: 2px;
-    font: bold 12px Arial, sans-serif;
+/* BUTTONS */
+
+.primary-btn {
+    margin-top: 35px;
+    padding: 17px 30px;
+    background: linear-gradient(
+        135deg,
+        #f5dfaa,
+        #b68d42
+    );
+    border: none;
+    border-radius: 3px;
+    color: #17120a;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px rgba(214,182,110,0.2);
+}
+
+.primary-btn span {
+    margin-left: 12px;
+}
+
+.small-text {
+    color: #777;
+    font-size: 11px;
     margin-top: 22px;
 }
 
-.signature {
-    margin-top: 18px;
-    color: #bca16a;
-    font-style: italic;
-}
+/* MESSAGE SECTION */
 
-.hidden {
+.message-section {
+    padding: 100px 20px;
+    background: #101010;
     display: none;
 }
 
-footer {
+.section-heading {
     text-align: center;
-    margin-top: 30px;
-    font: 10px Arial, sans-serif;
-    letter-spacing: 3px;
-    color: #9b8659;
+    margin-bottom: 45px;
 }
 
-footer span {
-    display: block;
-    margin-top: 10px;
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+}
+
+.section-heading h2 span {
     color: var(--gold);
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.section-heading p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.7;
 }
 
-@media (max-width: 380px) {
+/* FORM */
+
+#messageForm {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    background: #171717;
+    border: 1px solid rgba(214,182,110,0.2);
+    border-radius: 8px;
+}
+
+#messageForm label {
+    display: block;
+    margin: 22px 0 10px;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+#messageForm input,
+#messageForm select,
+#messageForm textarea {
+    width: 100%;
+    padding: 15px;
+    background: #0e0e0e;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#messageForm input:focus,
+#messageForm select:focus,
+#messageForm textarea:focus {
+    border-color: var(--gold);
+}
+
+#messageForm textarea {
+    resize: vertical;
+}
+
+#messageForm .primary-btn {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    line-height: 2;
+    border-top: 1px solid #222;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
     .hero {
-        padding: 28px 15px;
+        min-height: 80vh;
+        padding: 70px 20px;
     }
 
-    .top-label {
-        letter-spacing: 2px;
-        font-size: 9px;
+    #messageForm {
+        padding: 22px;
     }
 
-    .message {
-        font-size: 13px;
+    .section-heading h2 {
+        font-size: 35px;
     }
+
 }
