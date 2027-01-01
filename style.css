@@ -258,3 +258,92 @@ footer {
     }
 
 }
+
+/* =================================
+   CELEBRATION ANIMATIONS
+================================= */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.navbar,
+main {
+    position: relative;
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+    bottom: -15px;
+    width: 4px;
+    height: 4px;
+    background: #d6b66e;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #d6b66e;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-105vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.hero h1 span {
+    text-shadow:
+        0 0 15px rgba(214,182,110,0.3),
+        0 0 40px rgba(214,182,110,0.2);
+
+    animation: goldGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+    from {
+        text-shadow: 0 0 10px rgba(214,182,110,0.2);
+    }
+
+    to {
+        text-shadow: 0 0 35px rgba(214,182,110,0.7);
+    }
+}
+
+.hero > * {
+    animation: appear 1s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
